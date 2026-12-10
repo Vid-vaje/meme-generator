@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Generator</title>
+</head>
+<body>
+  <h1>Meme Generator</h1>
+
+  {% if kontejner %}
+  <p>Docker kontejner: {{ kontejner }}</p>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    <p>
+      <label for="slika">Slika (JPG, PNG ali WebP)</label><br>
+      <input type="file" id="slika" name="slika" accept="image/jpeg,image/png,image/webp" required>
+    </p>
+    <p>
+      <label for="zgoraj">Zgornji napis</label><br>
+      <input type="text" id="zgoraj" name="zgoraj" maxlength="100" value="{{ zgoraj }}">
+    </p>
+    <p>
+      <label for="spodaj">Spodnji napis</label><br>
+      <input type="text" id="spodaj" name="spodaj" maxlength="100" value="{{ spodaj }}">
+    </p>
+    <button type="submit">Ustvari meme</button>
+  </form>
+
+  {% if napaka %}
+  <p>{{ napaka }}</p>
+  {% endif %}
+
+  {% if meme %}
+  <h2>Tvoj meme</h2>
+  <img src="data:image/jpeg;base64,{{ meme }}" width="400" alt="Meme: {{ zgoraj }} {{ spodaj }}">
+  <p><a href="data:image/jpeg;base64,{{ meme }}" download="meme.jpg">Prenesi sliko</a></p>
+  {% endif %}
+</body>
+</html>
+
